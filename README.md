@@ -41,26 +41,46 @@ pip install math3d ikpy imutils pyserial bitstring pymodbus pyrealsense2 opencv-
 
 
 
-### Run
+### Residual Policy Training in Simulation
 
-Run the code to learn koopman operator from generated nominal trajectory
-
-```
-python generate_nominal_trajectories.py
-python train.py
-```
-
-Run the code for residual policy training
+To run the simulation without residual policy:
 
 ```
-python mpm3d_gym_wrapped.py
+python -m mpm3d.mpm3d_gym_wrapped.py
 ```
 
 
 
-### Some MPM Example
+<img src="./media/RP1_gif.gif" style="zoom:80%;" />
+
+Run the residual policy training:
+
+```
+python train_residual.py
+```
+
+To train with specific training steps and without rendering:
+
+```
+python train_residual.py --training_steps=50000 --headless
+```
+
+To evaluate the trained model:
+
+```
+python train_residual.py --eval --model_dir=./replace/with/your/checkpoint/directory
+```
+
+
+
+
+
+### 2D MPM-CPIC Interactive Example
 
 ```
 python -m mpm2d.mpm2d.py
 ```
 
+Drag the 2D "knife" with your mouse to cut through the material:
+
+<img src="./media/mpm2d_interactive.gif" alt="2d mpm" style="zoom:67%;" />

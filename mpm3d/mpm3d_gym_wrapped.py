@@ -19,8 +19,6 @@ from scipy.linalg import expm
 
 import taichi as ti
 
-from koopman.koopman import Koopman
-
 @ti.data_oriented
 class MPM3D(gym.Env):
     metadata = {"render_modes": ["human"], "render_fps": 30}
@@ -120,8 +118,6 @@ class MPM3D(gym.Env):
 
         # load K matrix
         predict_dir = './data/predicted_trajectory'
-        k_matrix = pickle.load(open(os.path.join(predict_dir, f"koopman_matrix.p"), "rb"))
-        self.koopman_operator = Koopman(k_matrix)
     
     def step(self, action):
         """
@@ -315,8 +311,6 @@ class MPM3D(gym.Env):
 
         
         # predict_dir = './data/predicted_trajectory'
-        # k_matrix = pickle.load(open(os.path.join(predict_dir, f"koopman_matrix.p"), "rb"))
-        # koopman_operator = Koopman(k_matrix)
         # self.init()
 
         # residual position and orientation

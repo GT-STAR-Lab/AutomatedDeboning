@@ -19,7 +19,6 @@ from scipy.linalg import expm
 
 import taichi as ti
 
-from koopman.koopman import Koopman
 from utils.nominal_trajectory import *
 
 @ti.data_oriented
@@ -121,8 +120,6 @@ class ChickenModel(gym.Env):
 
         # load K matrix
         predict_dir = './data/predicted_trajectory'
-        k_matrix = pickle.load(open(os.path.join(predict_dir, f"koopman_matrix.p"), "rb"))
-        self.koopman_operator = Koopman(k_matrix)
     
     def step(self, action):
         """
@@ -318,8 +315,6 @@ class ChickenModel(gym.Env):
 
         
         # predict_dir = './data/predicted_trajectory'
-        # k_matrix = pickle.load(open(os.path.join(predict_dir, f"koopman_matrix.p"), "rb"))
-        # koopman_operator = Koopman(k_matrix)
         # self.init()
 
         # residual position and orientation

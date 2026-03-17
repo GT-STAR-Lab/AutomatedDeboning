@@ -8,7 +8,7 @@ import pickle
 
 import taichi as ti
 
-from mpm3d.mpm3d_v10_multi_material import MPM3D
+from mpm3d.mpm3d_gym_wrapped import MPM3D
 
 def generate_wing_point():
     """
